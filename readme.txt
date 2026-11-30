@@ -3,8 +3,8 @@
 Contributors: solucionweb
 Requires at least: 5.9
 Tested up to: 6.5
-Stable tag: 2.6.0
-Version: 2.6.0
+Stable tag: 2.6.2
+Version: 2.6.2
 Requires PHP: 7.4
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html

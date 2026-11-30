@@ -218,11 +218,13 @@ class SWA_Reporte {
 		// Registrarse solo entregaba el token: hasta el día siguiente el panel
 		// tenía el sitio en su lista pero no sabía nada de él —ni quiénes son
 		// sus administradores, ni cómo cumple las normas—, y en la pantalla de
-		// Sitios ese sitio salía sin contacto. En el momento de conectar es
-		// justo cuando alguien está mirando.
+		// Sitios ese sitio salía sin contacto. «No puede ser posible que
+		// cuando lo instalamos no llegue esa info de una vez.» Tiene razón: en
+		// el momento de conectar es justo cuando alguien está mirando.
 		//
 		// Si este envío falla, el registro NO se deshace: el sitio ya quedó
-		// dado de alta y el reporte de mañana lo pondrá al día.
+		// dado de alta y el reporte de mañana lo pondrá al día. Por eso el
+		// error se traga aquí en vez de devolverse como fallo de registro.
 		self::enviar();
 
 		return true;
@@ -236,6 +238,21 @@ class SWA_Reporte {
 	 */
 	public static function enviar( bool $liviano = false, array $resultados = [] ): true|WP_Error {
 		$a = SWA_Ajustes::todos();
+
+		// El candado del interruptor va AQUÍ, y no solo al quitar el reloj.
+		//
+		// Quitar el reloj frena el reporte diario, pero no es la única puerta:
+		// SWA_Vigilante llama a enviar() en el momento en que cambia quién
+		// tiene control del sitio, y el botón «Reportar ahora» de la pantalla
+		// también. Con el candado solo en el reloj, un sitio con el panel
+		// apagado seguía llamando al panel en cuanto alguien creaba un
+		// usuario — justo lo contrario de lo que promete el interruptor.
+		//
+		// Puesto en enviar(), que es por donde pasan todas, el apagado es de
+		// verdad: da igual quién llame.
+		if ( ! $a['panel_activo'] ) {
+			return new WP_Error( 'swa_panel_apagado', 'El reporte al panel está apagado en este sitio.' );
+		}
 
 		if ( ! SWA_Ajustes::registrado() ) {
 			return new WP_Error( 'swa_sin_registro', 'Este sitio todavía no está registrado en el panel.' );
