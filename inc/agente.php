@@ -63,7 +63,7 @@ if ( defined( 'SWA_VERSION' ) ) {
  * para saber de un vistazo qué sitios ya van con el agente dentro del tema y
  * cuáles siguen con el plugin.
  */
-define( 'SWA_VERSION', '0.6.4-tema' );
+define( 'SWA_VERSION', '0.7.0-tema' );
 define( 'SWA_RUTA', trailingslashit( get_stylesheet_directory() ) . 'inc/agente/' );
 
 require_once SWA_RUTA . 'class-ajustes.php';
@@ -74,6 +74,7 @@ require_once SWA_RUTA . 'class-formularios.php';
 require_once SWA_RUTA . 'class-fondo.php';
 require_once SWA_RUTA . 'class-tienda.php';
 require_once SWA_RUTA . 'class-silencio.php';
+require_once SWA_RUTA . 'class-bitacora.php';
 require_once SWA_RUTA . 'class-ordenes.php';
 require_once SWA_RUTA . 'class-reporte.php';
 require_once SWA_RUTA . 'class-vigilante.php';
@@ -93,6 +94,7 @@ SWA_Ordenes::init();
 SWA_Vigilante::init();
 SWA_Dos_Factores::init();
 SWA_Silencio::init();
+SWA_Bitacora::init();
 
 if ( is_admin() ) {
 	SWA_Admin::init();
