@@ -362,6 +362,17 @@ Desktop.ini
 - Mantener recursos visuales, como SVG o imágenes, en `assets/img/`.
 - Actualizar la versión en `functions.php`, `style.css` y `readme.txt` cuando haya cambios.
 
+## Cambios en 2.6.4 (2026-11-30)
+
+- **Corregido el conteo de contraseñas de aplicación.** La cifra que el agente
+  le mandaba al panel no era de contraseñas: era, casi exacta, la de usuarios
+  del sitio. Un usuario sin ninguna no tiene esa meta, `get_user_meta( …, true )`
+  devuelve cadena vacía, y el `(array) ''` de antes daba `[ '' ]`, que cuenta
+  uno. Así que cada usuario sin contraseñas sumaba una, y la norma «las
+  contraseñas de aplicación están contadas» fallaba en todos los sitios.
+- Mismo arreglo que el plugin del agente trajo en su 0.7.1. La versión del
+  agente que declara el tema pasa de `0.7.0-tema` a **`0.7.1-tema`**.
+
 ## Cambios en 2.6.3 (2026-11-26)
 
 - El agente lleva el **registro de actividad del sitio**: quién entró, quién
