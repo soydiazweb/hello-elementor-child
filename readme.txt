@@ -3,8 +3,8 @@
 Contributors: solucionweb
 Requires at least: 5.9
 Tested up to: 6.5
-Stable tag: 2.6.3
-Version: 2.6.3
+Stable tag: 2.6.4
+Version: 2.6.4
 Requires PHP: 7.4
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -175,6 +175,8 @@ El tema incluye .gitignore y .distignore para evitar archivos basura de macOS, W
 
 No agregar lógica directamente en functions.php. Para nuevas funcionalidades, crear un módulo dentro de inc/. Los estilos deben ir en assets/css/, los scripts en assets/js/ y los recursos visuales en assets/img/.
 
+
+Cambios 2.6.4 (2026-12-02): el agente (0.8.0-tema) manda las cinco cabeceras de seguridad —HSTS, X-Frame-Options, Referrer-Policy, Permissions-Policy y una política de contenido que no toca scripts ni estilos, para no romper Elementor—; se apagan en un sitio con `wp option update swa_sin_cabeceras 1`. Los roles SEO Manager y SEO Editor de Yoast ya no cuentan como «permiso de más» por traer unfiltered_html de fábrica. Y trae el arreglo de la 0.7.1, que nunca llegó a main: la norma de contraseñas de aplicación contaba usuarios, no contraseñas.
 
 Cambios 2.6.3 (2026-11-26): el agente lleva el registro de actividad del sitio —accesos, intentos fallidos, usuarios, plugins, temas, contenido y cinco ajustes de seguridad— en una tabla propia, doce meses y limpieza automática. No guarda contraseñas, ni la IP entera, ni nada de los visitantes. Al panel sube solo un resumen; el detalle solo si alguien lo pide, por el camino firmado de las demás órdenes.
 
